@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SHAN Agency — ИИ-ассистенты для бизнеса</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy:    #1B2D4F;
+    --navy-mid:#2A4070;
+    --navy-lt: #3D5A8A;
+    --cream:   #F5F3EF;
+    --cream-dk:#EAE7E0;
+    --white:   #FFFFFF;
+    --gold:    #C9A96E;
+    --text:    #1B2D4F;
+    --muted:   #6B7A8D;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 60px;
+    background: rgba(245,243,239,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(27,45,79,0.08);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; letter-spacing: 0.18em;
+    color: var(--navy); text-decoration: none;
+  }
+  .nav-logo span { font-weight: 300; font-size: 11px; letter-spacing: 0.3em; display: block; color: var(--muted); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { font-size: 13px; letter-spacing: 0.08em; color: var(--navy); text-decoration: none; opacity: 0.7; transition: opacity .2s; }
+  .nav-links a:hover { opacity: 1; }
+  .nav-cta {
+    background: var(--navy); color: var(--white);
+    padding: 10px 24px; font-size: 13px; letter-spacing: 0.06em;
+    border: none; cursor: pointer; transition: background .2s;
+    font-family: 'Inter', sans-serif;
+  }
+  .nav-cta:hover { background: var(--navy-mid); }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 120px 60px 80px;
+    gap: 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(27,45,79,0.04) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 28px;
+  }
+  .hero-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(42px, 5vw, 68px);
+    font-weight: 600; line-height: 1.08;
+    color: var(--navy); margin-bottom: 24px;
+  }
+  .hero h1 em { font-style: italic; color: var(--navy-lt); }
+  .hero-sub {
+    font-size: 16px; line-height: 1.7; color: var(--muted);
+    max-width: 480px; margin-bottom: 44px; font-weight: 300;
+  }
+  .btn-primary {
+    display: inline-block;
+    background: var(--navy); color: var(--white);
+    padding: 16px 36px; font-size: 13px; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    border: 2px solid var(--navy);
+    transition: all .25s; cursor: pointer; font-family: 'Inter', sans-serif;
+  }
+  .btn-primary:hover { background: transparent; color: var(--navy); }
+  .btn-outline {
+    display: inline-block;
+    background: transparent; color: var(--navy);
+    padding: 16px 36px; font-size: 13px; letter-spacing: 0.1em;
+    text-transform: uppercase; text-decoration: none;
+    border: 2px solid var(--navy);
+    transition: all .25s; cursor: pointer; margin-left: 16px; font-family: 'Inter', sans-serif;
+  }
+  .btn-outline:hover { background: var(--navy); color: var(--white); }
+
+  /* Chat mock */
+  .hero-right { position: relative; z-index: 1; }
+  .phone-frame {
+    width: 280px; margin: 0 auto;
+    background: #E5DDD5;
+    border-radius: 36px;
+    padding: 20px 12px;
+    box-shadow: 0 40px 100px rgba(27,45,79,0.2), 0 0 0 8px rgba(27,45,79,0.06);
+    position: relative;
+  }
+  .phone-bar {
+    background: var(--navy);
+    border-radius: 24px 24px 0 0;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    margin: -20px -12px 0; border-radius: 28px 28px 0 0;
+  }
+  .phone-avatar { width: 34px; height: 34px; border-radius: 50%; background: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 600; color: white; }
+  .phone-bar-info { flex: 1; }
+  .phone-bar-name { font-size: 13px; font-weight: 600; color: white; letter-spacing: 0.03em; }
+  .phone-bar-status { font-size: 10px; color: rgba(255,255,255,0.6); }
+  .chat-body { padding: 16px 4px; display: flex; flex-direction: column; gap: 8px; }
+  .msg { max-width: 76%; padding: 8px 12px; border-radius: 8px; font-size: 12.5px; line-height: 1.45; }
+  .msg-in { background: white; align-self: flex-start; color: #111; border-radius: 0 8px 8px 8px; }
+  .msg-out { background: #DCF8C6; align-self: flex-end; color: #111; border-radius: 8px 0 8px 8px; }
+  .msg-time { font-size: 9px; color: #999; text-align: right; margin-top: 3px; }
+  .typing { display: flex; gap: 4px; align-items: center; padding: 10px 12px; background: white; border-radius: 0 8px 8px 8px; width: 56px; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: #aaa; animation: blink 1.2s infinite; }
+  .dot:nth-child(2) { animation-delay: .2s; }
+  .dot:nth-child(3) { animation-delay: .4s; }
+  @keyframes blink { 0%,80%,100%{opacity:.3} 40%{opacity:1} }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 48px;
+  }
+  .stat-item { }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 700; color: var(--navy); line-height: 1;
+  }
+  .stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.04em; }
+
+  /* ── SECTION COMMON ── */
+  section { padding: 100px 60px; }
+  .section-eyebrow {
+    font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 16px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .section-eyebrow::before { content: ''; width: 28px; height: 1px; background: var(--gold); }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 52px); font-weight: 600;
+    color: var(--navy); line-height: 1.12; margin-bottom: 20px;
+  }
+  .section-sub { font-size: 16px; color: var(--muted); line-height: 1.7; max-width: 560px; font-weight: 300; }
+
+  /* ── PAIN SECTION ── */
+  .pain { background: var(--navy); }
+  .pain .section-eyebrow { color: var(--gold); }
+  .pain .section-eyebrow::before { background: var(--gold); }
+  .pain .section-title { color: var(--white); }
+  .pain .section-sub { color: rgba(255,255,255,0.55); }
+  .pain-grid {
+    display: grid; grid-template-columns: repeat(3,1fr);
+    gap: 2px; margin-top: 60px;
+  }
+  .pain-card {
+    background: rgba(255,255,255,0.04);
+    padding: 40px 32px;
+    border: 1px solid rgba(255,255,255,0.07);
+    transition: background .25s;
+  }
+  .pain-card:hover { background: rgba(255,255,255,0.08); }
+  .pain-icon { font-size: 28px; margin-bottom: 20px; }
+  .pain-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 600; color: var(--white);
+    margin-bottom: 12px;
+  }
+  .pain-card p { font-size: 14px; line-height: 1.7; color: rgba(255,255,255,0.5); }
+
+  /* ── SOLUTION SECTION ── */
+  .solution { background: var(--cream-dk); }
+  .solution-grid {
+    display: grid; grid-template-columns: repeat(2,1fr);
+    gap: 1px; background: rgba(27,45,79,0.1);
+    margin-top: 60px; border: 1px solid rgba(27,45,79,0.1);
+  }
+  .sol-card {
+    background: var(--cream-dk);
+    padding: 48px 40px;
+    transition: background .25s;
+  }
+  .sol-card:hover { background: var(--cream); }
+  .sol-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300;
+    color: rgba(27,45,79,0.12); line-height: 1;
+    margin-bottom: 20px;
+  }
+  .sol-icon { font-size: 24px; margin-bottom: 16px; }
+  .sol-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 600; color: var(--navy);
+    margin-bottom: 12px;
+  }
+  .sol-card p { font-size: 14px; line-height: 1.7; color: var(--muted); }
+
+  /* ── METRICS SECTION ── */
+  .metrics { background: var(--cream); }
+  .metrics-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 24px; margin-top: 60px; }
+  .metric-card {
+    padding: 36px 28px;
+    border: 1px solid rgba(27,45,79,0.1);
+    background: var(--white);
+    text-align: center;
+    transition: transform .2s, box-shadow .2s;
+  }
+  .metric-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(27,45,79,0.1); }
+  .metric-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 700; color: var(--navy); line-height: 1;
+  }
+  .metric-plus { color: var(--gold); }
+  .metric-label { font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+
+  /* ── CASE SECTION ── */
+  .case { background: var(--navy); }
+  .case .section-title { color: var(--white); }
+  .case .section-eyebrow { color: var(--gold); }
+  .case .section-eyebrow::before { background: var(--gold); }
+  .case .section-sub { color: rgba(255,255,255,0.5); }
+  .case-steps {
+    display: grid; grid-template-columns: repeat(4,1fr);
+    gap: 0; margin-top: 60px; position: relative;
+  }
+  .case-steps::before {
+    content: '';
+    position: absolute; top: 28px; left: 10%; right: 10%;
+    height: 1px; background: rgba(201,169,110,0.3);
+  }
+  .case-step { padding: 0 24px; position: relative; }
+  .step-circle {
+    width: 56px; height: 56px; border-radius: 50%;
+    background: var(--gold); display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif; font-size: 22px; font-weight: 700;
+    color: var(--navy); margin-bottom: 24px; position: relative; z-index: 1;
+  }
+  .case-step h3 { font-size: 15px; font-weight: 600; color: var(--white); margin-bottom: 10px; }
+  .case-step p { font-size: 13px; line-height: 1.6; color: rgba(255,255,255,0.45); }
+
+  /* ── PRICING ── */
+  .pricing { background: var(--cream-dk); }
+  .pricing-card {
+    max-width: 680px; margin: 60px auto 0;
+    background: var(--white);
+    border: 1px solid rgba(27,45,79,0.1);
+    padding: 60px;
+    position: relative;
+  }
+  .pricing-badge {
+    position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--white);
+    font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase;
+    padding: 6px 20px;
+  }
+  .price-row { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 8px; }
+  .price-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px; font-weight: 700; color: var(--navy); line-height: 1;
+  }
+  .price-meta { padding-bottom: 12px; }
+  .price-currency { font-size: 24px; color: var(--navy-lt); font-weight: 300; }
+  .price-period { font-size: 13px; color: var(--muted); }
+  .price-timeline { font-size: 14px; color: var(--muted); margin-bottom: 36px; }
+  .price-divider { height: 1px; background: rgba(27,45,79,0.08); margin: 32px 0; }
+  .price-list { list-style: none; display: flex; flex-direction: column; gap: 14px; }
+  .price-list li { display: flex; align-items: flex-start; gap: 12px; font-size: 14px; line-height: 1.5; color: var(--text); }
+  .price-list li::before { content: '✓'; color: var(--gold); font-weight: 600; flex-shrink: 0; margin-top: 1px; }
+  .price-cta { margin-top: 40px; text-align: center; }
+
+  /* ── CTA SECTION ── */
+  .cta-section { background: var(--cream); padding: 100px 60px; }
+  .cta-inner {
+    max-width: 680px; margin: 0 auto; text-align: center;
+  }
+  .cta-inner .section-eyebrow { justify-content: center; }
+  .cta-inner .section-eyebrow::before { display: none; }
+  .cta-inner .section-title { margin-bottom: 16px; }
+  .cta-inner .section-sub { margin: 0 auto 48px; }
+
+  .form-wrap { display: flex; flex-direction: column; gap: 16px; max-width: 440px; margin: 0 auto; }
+  .form-input {
+    width: 100%; padding: 16px 20px;
+    border: 1px solid rgba(27,45,79,0.2);
+    background: var(--white); font-family: 'Inter', sans-serif;
+    font-size: 14px; color: var(--text); outline: none;
+    transition: border-color .2s;
+  }
+  .form-input:focus { border-color: var(--navy); }
+  .form-input::placeholder { color: var(--muted); }
+  .form-submit {
+    width: 100%; padding: 18px;
+    background: var(--navy); color: var(--white);
+    border: none; font-family: 'Inter', sans-serif;
+    font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase;
+    cursor: pointer; transition: background .25s;
+  }
+  .form-submit:hover { background: var(--navy-mid); }
+  .form-note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    padding: 40px 60px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 600; letter-spacing: 0.18em; color: var(--white);
+  }
+  .footer-logo span { display: block; font-size: 10px; letter-spacing: 0.3em; color: rgba(255,255,255,0.35); font-weight: 300; margin-top: 2px; }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 0.04em; }
+
+  /* ── DIVIDER LINE ── */
+  .ruled-line { height: 1px; background: rgba(27,45,79,0.1); margin: 0 60px; }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .reveal { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .6s ease; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  @media (max-width: 900px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 100px 24px 60px; }
+    .hero-right { display: none; }
+    section { padding: 72px 24px; }
+    .pain-grid, .solution-grid { grid-template-columns: 1fr; }
+    .metrics-grid { grid-template-columns: repeat(2,1fr); }
+    .case-steps { grid-template-columns: 1fr; }
+    .case-steps::before { display: none; }
+    .case-step { padding: 20px 0; display: flex; align-items: flex-start; gap: 20px; }
+    .step-circle { flex-shrink: 0; margin-bottom: 0; }
+    .pricing-card { padding: 40px 28px; }
+    footer { flex-direction: column; gap: 16px; text-align: center; padding: 32px 24px; }
+    .hero-stats { gap: 24px; }
+    .ruled-line { margin: 0 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">SHAN<span>ELEVATED SOLUTIONS</span></a>
+  <ul class="nav-links">
+    <li><a href="#pain">Проблемы</a></li>
+    <li><a href="#solution">Решения</a></li>
+    <li><a href="#case">Кейс</a></li>
+    <li><a href="#pricing">Стоимость</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Бесплатный аудит</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-left reveal">
+    <div class="hero-eyebrow">ИИ-агенты для бизнеса</div>
+    <h1>Внедрение умных<br><em>ИИ-ассистентов</em><br>в ваш бизнес</h1>
+    <p class="hero-sub">Создаём ИИ-агентов для мессенджеров, которые берут на себя первичную обработку заявок, круглосуточно консультируют клиентов и сами записывают их в вашу CRM или таблицу.</p>
+    <div>
+      <button class="btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Получить бесплатный AI-аудит</button>
+      <a href="#case" class="btn-outline">Смотреть кейс</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">3–5<span style="font-size:20px;color:var(--gold)">с</span></div>
+        <div class="stat-label">Время ответа<br>клиенту</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">24/7</div>
+        <div class="stat-label">Без выходных<br>и перерывов</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">$600</div>
+        <div class="stat-label">Фиксированная<br>цена под ключ</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-right reveal" style="transition-delay:.2s">
+    <div class="phone-frame">
+      <div class="phone-bar">
+        <div class="phone-avatar">S</div>
+        <div class="phone-bar-info">
+          <div class="phone-bar-name">SHAN Bot</div>
+          <div class="phone-bar-status">● онлайн</div>
+        </div>
+      </div>
+      <div class="chat-body">
+        <div class="msg msg-in">Здравствуйте! Хочу узнать про ваши курсы 👋<div class="msg-time">09:42</div></div>
+        <div class="msg msg-out">Добрый день! Рады вас видеть 😊 У нас есть несколько направлений — расскажу подробнее. Что вас интересует: цены, расписание или запись на пробный урок?<div class="msg-time">09:42</div></div>
+        <div class="msg msg-in">Хотел бы записаться на пробное<div class="msg-time">09:43</div></div>
+        <div class="msg msg-out">Отлично! Подскажите удобное время — утро или вечер? И ваш номер, чтобы я сразу зафиксировал запись 📋<div class="msg-time">09:43</div></div>
+        <div class="msg msg-in">Вечер, 18:00. Номер +7 777...<div class="msg-time">09:44</div></div>
+        <div class="typing"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="ruled-line"></div>
+
+<!-- PAIN -->
+<section class="pain" id="pain">
+  <div class="reveal">
+    <div class="section-eyebrow">Где вы теряете деньги</div>
+    <h2 class="section-title">Вы продолжаете терять<br>клиентов, если…</h2>
+    <p class="section-sub">Каждый из этих пунктов — это реальные деньги, уходящие к конкурентам прямо сейчас.</p>
+  </div>
+  <div class="pain-grid reveal" style="transition-delay:.15s">
+    <div class="pain-card">
+      <div class="pain-icon">🕐</div>
+      <h3>Потерянные ночные лиды</h3>
+      <p>Клиенты пишут в нерабочее время, а менеджеры отвечают только утром. За это время человек успевает уйти к конкурентам, которые ответили быстрее.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">🔄</div>
+      <h3>Рутина убивает продуктивность</h3>
+      <p>Администраторы часами отвечают на одни и те же вопросы: «Какая цена?», «Где вы находитесь?», «Какое расписание?». Это не работа — это потеря времени.</p>
+    </div>
+    <div class="pain-card">
+      <div class="pain-icon">⚠️</div>
+      <h3>Человеческий фактор</h3>
+      <p>Менеджеры забывают внести данные в CRM, путают контакты, медленно отвечают в пиковые часы. Каждая такая ошибка — потерянный клиент.</p>
+    </div>
+  </div>
+</section>
+
+<!-- SOLUTION -->
+<section class="solution" id="solution">
+  <div class="reveal">
+    <div class="section-eyebrow">Наше решение</div>
+    <h2 class="section-title">ИИ-агент — ваш идеальный<br>сотрудник без выходных</h2>
+    <p class="section-sub">Нейросеть, которая работает по вашим регламентам, понимает контекст и доводит каждого клиента до целевого действия.</p>
+  </div>
+  <div class="solution-grid reveal" style="transition-delay:.15s">
+    <div class="sol-card">
+      <div class="sol-num">01</div>
+      <div class="sol-icon">🌐</div>
+      <h3>Режим 24/7</h3>
+      <p>Отвечает за 3–5 секунд в любое время суток, удерживая клиента, пока тот максимально «горячий» — даже в 3 ночи.</p>
+    </div>
+    <div class="sol-card">
+      <div class="sol-num">02</div>
+      <div class="sol-icon">💬</div>
+      <h3>Живое общение</h3>
+      <p>Нейросеть понимает контекст и сложные вопросы по вашим регламентам. Клиент не чувствует разницы с живым менеджером.</p>
+    </div>
+    <div class="sol-card">
+      <div class="sol-num">03</div>
+      <div class="sol-icon">🎯</div>
+      <h3>Закрытие на целевое действие</h3>
+      <p>Главная цель ИИ — довести клиента до результата: записать на урок, тест-драйв или консультацию. Без отступлений.</p>
+    </div>
+    <div class="sol-card">
+      <div class="sol-num">04</div>
+      <div class="sol-icon">📊</div>
+      <h3>Интеграция под ключ</h3>
+      <p>ИИ автоматически выгружает имя, телефон и запрос клиента в вашу Google Таблицу или CRM — без участия человека.</p>
+    </div>
+  </div>
+</section>
+
+<!-- METRICS -->
+<section class="metrics">
+  <div class="reveal" style="text-align:center; max-width:560px; margin:0 auto">
+    <div class="section-eyebrow" style="justify-content:center"><span></span>Результаты в цифрах</div>
+    <h2 class="section-title">Что меняется в бизнесе<br>после внедрения ИИ</h2>
+  </div>
+  <div class="metrics-grid reveal" style="transition-delay:.15s">
+    <div class="metric-card">
+      <div class="metric-num">+<span class="metric-plus">40</span>%</div>
+      <div class="metric-label">Конверсия входящих обращений в записи</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num"><span class="metric-plus">3×</span></div>
+      <div class="metric-label">Скорость обработки заявок по сравнению с менеджером</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num">-<span class="metric-plus">70</span>%</div>
+      <div class="metric-label">Снижение нагрузки на административный персонал</div>
+    </div>
+    <div class="metric-card">
+      <div class="metric-num"><span class="metric-plus">0</span></div>
+      <div class="metric-label">Потерянных лидов из-за долгого ответа</div>
+    </div>
+  </div>
+</section>
+
+<!-- CASE -->
+<section class="case" id="case">
+  <div class="reveal">
+    <div class="section-eyebrow">Живой кейс</div>
+    <h2 class="section-title">Как это работает<br>на практике</h2>
+    <p class="section-sub">Автоматизация записи на пробный урок — система, которую мы уже запустили и которая работает прямо сейчас.</p>
+  </div>
+  <div class="case-steps reveal" style="transition-delay:.15s">
+    <div class="case-step">
+      <div class="step-circle">1</div>
+      <div>
+        <h3>Входящий запрос</h3>
+        <p>Клиент пишет в WhatsApp: «Здравствуйте, хочу узнать про уроки» — в любое время дня и ночи.</p>
+      </div>
+    </div>
+    <div class="case-step">
+      <div class="step-circle">2</div>
+      <div>
+        <h3>Консультация ИИ</h3>
+        <p>Бот за 3 секунды приветствует, рассказывает о направлениях и отвечает на любые вопросы по прайсу.</p>
+      </div>
+    </div>
+    <div class="case-step">
+      <div class="step-circle">3</div>
+      <div>
+        <h3>Фиксация лида</h3>
+        <p>Бот предлагает записаться на пробное занятие, запрашивает удобное время и контакт клиента.</p>
+      </div>
+    </div>
+    <div class="case-step">
+      <div class="step-circle">4</div>
+      <div>
+        <h3>Запись в облако</h3>
+        <p>Карточка клиента уходит в Google Таблицу автоматически. Менеджеру остаётся только позвонить.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="pricing" id="pricing">
+  <div class="reveal" style="text-align:center; max-width:560px; margin:0 auto">
+    <div class="section-eyebrow" style="justify-content:center">Стоимость</div>
+    <h2 class="section-title">Прозрачное ценообразование</h2>
+    <p class="section-sub">Один ИИ-агент, полная автоматизация под ключ.</p>
+  </div>
+  <div class="pricing-card reveal" style="transition-delay:.15s">
+    <div class="pricing-badge">Под ключ</div>
+    <div class="price-row">
+      <div class="price-num">600</div>
+      <div class="price-meta">
+        <div class="price-currency">$</div>
+        <div class="price-period">единоразово</div>
+      </div>
+    </div>
+    <div class="price-timeline">⏱ Срок реализации: от 3 до 7 рабочих дней</div>
+    <div class="price-divider"></div>
+    <ul class="price-list">
+      <li>Анализ ваших переписок и бизнес-процессов</li>
+      <li>Написание системных инструкций и обучение нейросети по вашим материалам</li>
+      <li>Подключение шлюза к вашему рабочему номеру WhatsApp</li>
+      <li>Настройка автоматической выгрузки данных в CRM или Google Таблицы</li>
+      <li>Перенос системы на защищённый удалённый сервер для работы 24/7</li>
+      <li>Неделя технической поддержки и корректировки логики после запуска</li>
+    </ul>
+    <div class="price-cta">
+      <button class="btn-primary" onclick="document.getElementById('cta').scrollIntoView({behavior:'smooth'})">Начать прямо сейчас</button>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="cta">
+  <div class="cta-inner reveal">
+    <div class="section-eyebrow">Бесплатно</div>
+    <h2 class="section-title">Начните с бесплатного<br>AI-аудита вашего бизнеса</h2>
+    <p class="section-sub">Запишитесь на 15-минутный созвон в Zoom. Мы разберём ваши процессы, покажем рабочие прототипы и рассчитаем, сколько денег сохранит ИИ-ассистент именно в вашей сфере.</p>
+    <div class="form-wrap">
+      <input class="form-input" type="text" placeholder="Ваше имя" />
+      <input class="form-input" type="tel" placeholder="Телефон / WhatsApp" />
+      <button class="form-submit">Записаться на бесплатный аудит</button>
+      <p class="form-note">Нажимая кнопку, вы соглашаетесь на обработку персональных данных. Мы не рассылаем спам.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">SHAN<span>ELEVATED SOLUTIONS</span></div>
+  <div class="footer-copy">© 2025 SHAN Agency. Все права защищены.</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  reveals.forEach(el => io.observe(el));
+
+  // Form submit mock
+  document.querySelector('.form-submit').addEventListener('click', function() {
+    const name = document.querySelectorAll('.form-input')[0].value.trim();
+    const phone = document.querySelectorAll('.form-input')[1].value.trim();
+    if (!name || !phone) { alert('Пожалуйста, заполните все поля.'); return; }
+    this.textContent = '✓ Заявка отправлена!';
+    this.style.background = '#2A7A4F';
+    this.disabled = true;
+  });
+</script>
+</body>
+</html>
